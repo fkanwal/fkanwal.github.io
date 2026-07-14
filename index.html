@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faiza Kanwal - Android Developer Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+        }
+
+        .hero {
+            padding: 80px 40px;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(30, 144, 255, 0.1) 0%, transparent 100%);
+            border-bottom: 1px solid rgba(30, 144, 255, 0.2);
+        }
+
+        .hero > div {
+            display: flex;
+            gap: 60px;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            justify-content: space-between;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1E90FF, #00CED1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+            text-align: left;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #00CED1;
+            margin-bottom: 24px;
+            text-align: left;
+        }
+
+        .hero .meta {
+            display: flex;
+            gap: 24px;
+            flex-direction: column;
+            font-size: 14px;
+            color: #a0a0a0;
+            align-items: flex-start;
+        }
+
+        .badge {
+            background: rgba(30, 144, 255, 0.2);
+            color: #00CED1;
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid rgba(30, 144, 255, 0.4);
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+            margin: 4px;
+        }
+
+        .avatar-image {
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(0, 206, 209, 0.4));
+            max-width: 100%;
+            width: 100%;
+            height: auto;
+            border-radius: 16px;
+            object-fit: contain;
+        }
+
+        .avatar-image:hover {
+            filter: drop-shadow(0 0 30px rgba(0, 206, 209, 0.6));
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .section {
+            padding: 60px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: #ffffff;
+            border-bottom: 2px solid #00CED1;
+            padding-bottom: 16px;
+            display: inline-block;
+        }
+
+        .about-content {
+            background: rgba(30, 144, 255, 0.08);
+            border: 1px solid rgba(30, 144, 255, 0.2);
+            border-radius: 12px;
+            padding: 32px;
+            line-height: 1.8;
+            color: #e0e0e0;
+            font-size: 15px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .skill-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(30, 144, 255, 0.3);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .skill-card:hover {
+            background: rgba(30, 144, 255, 0.15);
+            border-color: #00CED1;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 206, 209, 0.1);
+        }
+
+        .skill-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .skill-name {
+            font-weight: 600;
+            color: #ffffff;
+            font-size: 14px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(30, 144, 255, 0.3);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            border-color: #00CED1;
+            background: rgba(30, 144, 255, 0.12);
+            transform: translateY(-8px);
+            box-shadow: 0 16px 32px rgba(0, 206, 209, 0.15);
+        }
+
+        .project-header {
+            background: linear-gradient(135deg, rgba(30, 144, 255, 0.2), rgba(0, 206, 209, 0.1));
+            padding: 24px;
+            border-bottom: 1px solid rgba(30, 144, 255, 0.2);
+        }
+
+        .project-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #00CED1;
+            margin-bottom: 8px;
+        }
+
+        .project-desc {
+            font-size: 13px;
+            color: #a0a0a0;
+            line-height: 1.6;
+        }
+
+        .project-body {
+            padding: 24px;
+            flex-grow: 1;
+        }
+
+        .project-points {
+            list-style: none;
+            font-size: 13px;
+            color: #d0d0d0;
+            line-height: 1.8;
+        }
+
+        .project-points li {
+            margin-bottom: 12px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .project-points li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #00CED1;
+            font-weight: bold;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+            border-top: 1px solid rgba(30, 144, 255, 0.2);
+            padding-top: 16px;
+        }
+
+        .tech-tag {
+            background: rgba(0, 206, 209, 0.15);
+            color: #00CED1;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            border: 1px solid rgba(0, 206, 209, 0.3);
+        }
+
+        .certifications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .cert-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(30, 144, 255, 0.3);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .cert-card:hover {
+            border-color: #00CED1;
+            background: rgba(30, 144, 255, 0.12);
+            transform: translateY(-8px);
+            box-shadow: 0 16px 32px rgba(0, 206, 209, 0.15);
+        }
+
+        .cert-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            display: block;
+        }
+
+        .cert-info {
+            padding: 20px;
+        }
+
+        .cert-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #00CED1;
+            margin-bottom: 8px;
+        }
+
+        .cert-issuer {
+            font-size: 13px;
+            color: #a0a0a0;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cert-date {
+            font-size: 12px;
+            color: #888;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cert-badge {
+            background: rgba(0, 206, 209, 0.2);
+            color: #00CED1;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 12px;
+        }
+
+        .exp-item {
+            background: rgba(30, 144, 255, 0.08);
+            border-left: 3px solid #00CED1;
+            padding: 24px;
+            margin-bottom: 24px;
+            border-radius: 4px;
+        }
+
+        .exp-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #00CED1;
+            margin-bottom: 4px;
+        }
+
+        .exp-company {
+            font-size: 14px;
+            color: #a0a0a0;
+            margin-bottom: 12px;
+        }
+
+        .exp-points {
+            list-style: none;
+            font-size: 13px;
+            color: #d0d0d0;
+            line-height: 1.7;
+        }
+
+        .exp-points li {
+            margin-bottom: 8px;
+            padding-left: 18px;
+            position: relative;
+        }
+
+        .exp-points li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #00CED1;
+            font-weight: bold;
+        }
+
+        .edu-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 32px;
+            border-radius: 8px;
+            border: 1px solid rgba(30, 144, 255, 0.2);
+            margin-bottom: 24px;
+        }
+
+        .edu-text h3 {
+            color: #00CED1;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .edu-text p {
+            color: #a0a0a0;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .edu-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .stat-box {
+            background: rgba(0, 206, 209, 0.1);
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 206, 209, 0.3);
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #00CED1;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #a0a0a0;
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, rgba(30, 144, 255, 0.15), rgba(0, 206, 209, 0.1));
+            border: 1px solid rgba(30, 144, 255, 0.3);
+            border-radius: 12px;
+            padding: 48px;
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            font-size: 28px;
+            color: #ffffff;
+            margin-bottom: 24px;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .contact-btn {
+            background: rgba(0, 206, 209, 0.2);
+            border: 1px solid rgba(0, 206, 209, 0.5);
+            color: #00CED1;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contact-btn:hover {
+            background: rgba(0, 206, 209, 0.3);
+            border-color: #00CED1;
+            transform: translateY(-2px);
+        }
+
+        .section-dark {
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 60px 24px;
+            }
+
+            .hero > div {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            .hero > div > div:first-child {
+                padding-right: 0 !important;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+                text-align: center;
+            }
+
+            .hero p {
+                text-align: center;
+            }
+
+            .hero .meta {
+                align-items: center;
+            }
+
+            .section {
+                padding: 40px 24px;
+            }
+
+            .edu-item {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skill-card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <div>
+        <div style="flex: 1; padding-right: 40px;">
+            <h1>FAIZA KANWAL</h1>
+            <p>Android Developer | Fresh IT Graduate</p>
+            <div class="meta">
+                <span>📱 Mobile & Backend Development</span>
+                <span>🎓 BSIT (3.68/4.00)</span>
+                <span>🚀 HK Academy Intern</span>
+            </div>
+            <div style="margin-top: 24px;">
+                <span class="badge">Android (Kotlin/Java)</span>
+                <span class="badge">ASP.NET C#</span>
+                <span class="badge">Firebase</span>
+                <span class="badge">Full-Stack</span>
+            </div>
+        </div>
+        <div style="flex: 1; display: flex; justify-content: center; align-items: center;">
+            <img src="faiza_avatar.png" alt="Faiza Kanwal - Android Developer" class="avatar-image" style="max-width: 400px; width: 100%;">
+        </div>
+    </div>
+</div>
+
+<div class="section">
+    <h2 class="section-title">About Me</h2>
+    <div class="about-content">
+        Passionate Fresh BSIT Graduate with hands-on experience in Android and web application development. Skilled in developing mobile applications using Kotlin/Java, Firebase, and SQLite, along with web development using ASP.NET (C#). Currently working as an Android Developer Intern at Hasnain Karimain (HK) Educational Academy, where I'm gaining industry experience in application development, debugging, and UI implementation. Motivated to build scalable, user-friendly applications that solve real-world problems.
+    </div>
+</div>
+
+<div class="section section-dark">
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="skills-grid">
+        <div class="skill-card">
+            <div class="skill-icon">📱</div>
+            <div class="skill-name">Android Dev</div>
+        </div>
+        <div class="skill-card">
+            <div class="skill-icon">🔷</div>
+            <div class="skill-name">Kotlin/Java</div>
+        </div>
+        <div class="skill-card">
+            <div class="skill-icon">🌐</div>
+            <div class="skill-name">ASP.NET C#</div>
+        </div>
+        <div class="skill-card">
+            <div class="skill-icon">🔥</div>
+            <div class="skill-name">Firebase</div>
+        </div>
+        <div class="skill-card">
+            <div class="skill-icon">🗄️</div>
+            <div class="skill-name">SQL Server</div>
+        </div>
+        <div class="skill-card">
+            <div class="skill-icon">📦</div>
+            <div class="skill-name">SQLite</div>
+        </div>
+        <div class="skill-card">
+            <div class="skill-icon">🎨</div>
+            <div class="skill-name">Figma UI/UX</div>
+        </div>
+        <div class="skill-card">
+            <div class="skill-icon">🔀</div>
+            <div class="skill-name">Git & GitHub</div>
+        </div>
+    </div>
+</div>
+
+<div class="section">
+    <h2 class="section-title">Featured Projects</h2>
+    <div class="projects-grid">
+        <div class="project-card">
+            <div class="project-header">
+                <div class="project-title">Chinese Delights</div>
+                <div class="project-desc">Food Ordering System</div>
+            </div>
+            <div class="project-body">
+                <ul class="project-points">
+                    <li>Android app with user-friendly food ordering interface</li>
+                    <li>ASP.NET C# admin panel for product & order management</li>
+                    <li>Real-time data handling with Firebase</li>
+                    <li>Smooth performance & efficient navigation</li>
+                </ul>
+                <div class="project-tech">
+                    <span class="tech-tag">Kotlin</span>
+                    <span class="tech-tag">ASP.NET</span>
+                    <span class="tech-tag">Firebase</span>
+                    <span class="tech-tag">MVVM</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-header">
+                <div class="project-title">SMS Manager</div>
+                <div class="project-desc">Android SMS Application</div>
+            </div>
+            <div class="project-body">
+                <ul class="project-points">
+                    <li>SMS sending feature using SmsManager</li>
+                    <li>DatePicker for date selection</li>
+                    <li>Input validation for phone & messages</li>
+                    <li>SQLite CRUD operations & history display</li>
+                    <li>CSV file backup system</li>
+                </ul>
+                <div class="project-tech">
+                    <span class="tech-tag">Java</span>
+                    <span class="tech-tag">SQLite</span>
+                    <span class="tech-tag">Android</span>
+                    <span class="tech-tag">CSV</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-header">
+                <div class="project-title">DermaCare</div>
+                <div class="project-desc">Healthcare Mobile App</div>
+            </div>
+            <div class="project-body">
+                <ul class="project-points">
+                    <li>Dermatology consultation platform</li>
+                    <li>User appointment booking system</li>
+                    <li>Push notifications with FCM</li>
+                    <li>Background task management with WorkManager</li>
+                    <li>Responsive MVVM architecture</li>
+                </ul>
+                <div class="project-tech">
+                    <span class="tech-tag">Kotlin</span>
+                    <span class="tech-tag">Firebase</span>
+                    <span class="tech-tag">MVVM</span>
+                    <span class="tech-tag">WorkManager</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="section section-dark">
+    <h2 class="section-title">Certifications & Achievements</h2>
+    <div class="certifications-grid">
+        <div class="cert-card">
+            <img src="cert1_ai_fundamentals.png" alt="AI Fundamentals Certificate" class="cert-image">
+            <div class="cert-info">
+                <div class="cert-title">AI Fundamentals</div>
+                <div class="cert-issuer">🔗 Google Career Certificates</div>
+                <div class="cert-date">📅 Jun 27, 2026</div>
+                <div class="cert-badge">ID: 345HXMEM4VGA</div>
+            </div>
+        </div>
+
+        <div class="cert-card">
+            <img src="cert2_ai_foundations.png" alt="AI Foundations & Design Thinking Certificate" class="cert-image">
+            <div class="cert-info">
+                <div class="cert-title">AI Foundations & Design Thinking</div>
+                <div class="cert-issuer">🎯 AI CERTs</div>
+                <div class="cert-date">📅 Jun 15, 2026</div>
+                <div class="cert-badge">ID: ZD7CZAY7GD71</div>
+            </div>
+        </div>
+
+        <div class="cert-card">
+            <img src="cert3_hk_internship.png" alt="HK Academy Internship Certificate" class="cert-image">
+            <div class="cert-info">
+                <div class="cert-title">Mobile App Development Internship</div>
+                <div class="cert-issuer">🏆 Hasnain Karimain (HK) Academy</div>
+                <div class="cert-date">📅 Apr - Jun 2026</div>
+                <div class="cert-badge">ID: HK(EASHTC)4B-2026/0015</div>
+            </div>
+        </div>
+
+        <div class="cert-card">
+            <img src="cert4_google_cloud.png" alt="Trust and Security with Google Cloud Certificate" class="cert-image">
+            <div class="cert-info">
+                <div class="cert-title">Trust and Security with Google Cloud</div>
+                <div class="cert-issuer">☁️ Google Cloud Platform</div>
+                <div class="cert-date">📅 May 20, 2026</div>
+                <div class="cert-badge">ID: 10249531</div>
+            </div>
+        </div>
+
+        <div class="cert-card">
+            <img src="cert5_critical_thinking.png" alt="Critical Thinking in the AI Era Certificate" class="cert-image">
+            <div class="cert-info">
+                <div class="cert-title">Critical Thinking in the AI Era</div>
+                <div class="cert-issuer">💡 HP LIFE Foundation</div>
+                <div class="cert-date">📅 Jun 12, 2026</div>
+                <div class="cert-badge">Serial: 69764e83...</div>
+            </div>
+        </div>
+
+        <div class="cert-card">
+            <img src="cert6_android_dev.png" alt="Android App Development for Beginners Certificate" class="cert-image">
+            <div class="cert-info">
+                <div class="cert-title">Android App Development for Beginners</div>
+                <div class="cert-issuer">📱 Google Career Certificates</div>
+                <div class="cert-date">📅 Jun 12, 2026</div>
+                <div class="cert-badge">ID: 10340532</div>
+            </div>
+        </div>
+
+        <div class="cert-card">
+            <img src="cert7_microsoft.png" alt="Microsoft Office Specialist Certificate" class="cert-image">
+            <div class="cert-info">
+                <div class="cert-title">Microsoft Office Specialist</div>
+                <div class="cert-issuer">🖥️ Microsoft</div>
+                <div class="cert-date">📅 Dec 23, 2020</div>
+                <div class="cert-badge">Office Word 2016</div>
+            </div>
+        </div>
+
+        <div class="cert-card">
+            <img src="cert8_meta_android.png" alt="Meta Android Mobile Application Development Certificate" class="cert-image">
+            <div class="cert-info">
+                <div class="cert-title">Introduction to Android Mobile App Dev</div>
+                <div class="cert-issuer">📱 Meta</div>
+                <div class="cert-date">📅 Jul 14, 2026</div>
+                <div class="cert-badge">ID: WL5Z2KHCBLQ9</div>
+            </div>
+        </div>
+    </div>
+    <p style="color: #a0a0a0; margin-top: 32px; font-size: 14px; line-height: 1.8;">
+        Completed 8 professional certifications from industry-leading organizations including Google Career Certificates, AI CERTs, HP Foundation, Microsoft, and Meta. Gained expertise in AI fundamentals, mobile app development, cloud security, design thinking, critical analysis skills, and advanced Android development techniques. Actively pursuing continuous learning and professional development.
+    </p>
+</div>
+
+<div class="section">
+    <h2 class="section-title">Experience</h2>
+    <div class="exp-item">
+        <div class="exp-title">Android Developer Intern</div>
+        <div class="exp-company">Hasnain Karimain (HK) Educational Academy, Software House & Training Center • 2026 - Present</div>
+        <ul class="exp-points">
+            <li>Assisting in Android application development using Kotlin/Java</li>
+            <li>Working on user interface design and app functionality</li>
+            <li>Debugging and improving application performance</li>
+            <li>Collaborating with team members on software projects</li>
+            <li>Learning professional development workflows and version control practices</li>
+        </ul>
+    </div>
+</div>
+
+<div class="section section-dark">
+    <h2 class="section-title">Education</h2>
+    <div class="edu-item">
+        <div class="edu-text">
+            <h3>Bachelor of Science in Information Technology</h3>
+            <p>University of Education Lahore, Multan Campus</p>
+            <p style="font-size: 12px; color: #888; margin-top: 8px;">2022 - 2026</p>
+        </div>
+        <div class="edu-stats">
+            <div class="stat-box">
+                <div class="stat-value">3.68</div>
+                <div class="stat-label">CGPA out of 4.00</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">Excellent</div>
+                <div class="stat-label">Performance</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="section">
+    <h2 class="section-title">Let's Connect</h2>
+    <div class="contact-section">
+        <h2>Ready to work together?</h2>
+        <p style="color: #a0a0a0; margin-bottom: 32px; font-size: 15px;">Feel free to reach out for opportunities, collaborations, or just to chat about tech!</p>
+        <div class="contact-links">
+            <a href="mailto:kanwalfaiza893@gmail.com" class="contact-btn">
+                ✉️ Email
+            </a>
+            <a href="https://github.com/fkanwal" target="_blank" class="contact-btn">
+                🔗 GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/faiza-kanwal" target="_blank" class="contact-btn">
+                💼 LinkedIn
+            </a>
+            <a href="tel:+923136153823" class="contact-btn">
+                📱 Call
+            </a>
+        </div>
+        <p style="color: #888; font-size: 13px; margin-top: 24px;">
+            📍 Multan, Pakistan | Open to remote opportunities
+        </p>
+    </div>
+</div>
+
+</body>
+</html>
